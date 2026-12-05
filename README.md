@@ -30,6 +30,8 @@ observations, and conclusions apply only to these cities, dates and daytime hour
 
 Full outputs: `results/`. Charts: `charts/`.
 
+Online demo (offline snapshot, Streamlit Community Cloud): https://weather-monitoring-uz.streamlit.app
+
 ## Quick start (offline, Windows PowerShell)
 
 Python 3.11 or newer; tested with Python 3.13 (`py -3.13`). Internet is needed only to install the packages

@@ -25,6 +25,8 @@ the chat history; the dates are those of the original messages. Summary per day:
 | 25 Nov | Screenshots of the dashboard. | Found two problems in my screenshots: History lines joined 15:00 to 08:00 overnight; failed-attempts bars too small. Fixed both. | Re-checked in the browser; `26269e3`. |
 | 25 Nov | Clean-clone output. | Confirmed snapshot hash and 14/14 tests. | Matched my output. |
 | 26 Nov | Uploaded the assignment brief. | Found: checkpoint forms vs the letter (to ask the Module Leader); `live` cannot collect after 21 Nov; evidence register, decision records and this log missing. | Opened issues; check mode + tests; documents reviewed and corrected by me before committing. |
+| 5 Dec | "deploy it from vercel" | Advised against Vercel for Streamlit and gave Streamlit Community Cloud steps. | I deployed it: https://weather-monitoring-uz.streamlit.app shows 492 / 21 / 424. |
+| 5 Dec | "can we make better ui ux design" | Redesigned the dashboard layout (DR-9); checked every tab with browser screenshots and fixed four layout issues it found. | 16/16 tests; numbers unchanged; I checked the deployed app. |
 
 ## Suggestions rejected or corrected
 - Claude's claim that the 13:00 batch on 1 Nov was missed: wrong; disproved by the database.

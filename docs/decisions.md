@@ -74,3 +74,16 @@ DR-8 onwards were opened as GitHub issues when the work started.
   the new record is retrievable by query 1 and usable as model input; `weather.sqlite` is not touched.
 - **Evidence:** GitHub issue (see issue list), fixing commit, `test_end_to_end.py`. **Status:** closed by
   the fixing commit.
+
+## DR-9 – Dashboard redesign for readability (decision, 5 Dec 2026)
+- **Context:** after deploying the dashboard on Streamlit Community Cloud
+  (https://weather-monitoring-uz.streamlit.app, running on the offline snapshot), it was hard to read
+  quickly: totals without targets, Question 2 and 3 results only as raw text, gaps only as a table.
+- **Decision:** redesign the layout only. Target progress cards, key findings, city cards, Question 2 as
+  four numbers, a coverage heatmap (21 days x 8 hours), and a model comparison chart read from the
+  `model_runs` table. No change to data, analysis code or results.
+- **Rejected alternative:** deploying on Vercel. Streamlit needs a long-running Python server, which
+  Vercel's serverless functions are not designed for; Streamlit Community Cloud was used instead.
+- **Acceptance criteria:** same numbers as `results/`; all 16 tests pass; every tab checked in a browser.
+- **Verification:** Claude ran the app in a headless browser and checked screenshots of each tab; I ran it
+  locally and online. **Status:** done (this commit).
