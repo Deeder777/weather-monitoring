@@ -9,14 +9,14 @@ runnable checkpoint commits. The final submission follows the published Week 12 
 separate checkpoint submission deadlines." The letter also required the full 21 days of collection
 (1–21 Nov 2026), so CP2–CP4 were completed after collection ended. Commit times below are the real
 Git times (Asia/Tashkent). The tags were added on 26 Nov 2026 to existing commits; no commit was changed.
-This register was written on 26 Nov 2026 from those commits, the test runs and `docs/development_log.md`.
+On 10 Dec 2026 the Module Leader agreed that the CP4 form names commit `152029a`, because the earlier `cp4` state could not save a new record after 21 Nov (DR-8). This register was written on 26 Nov 2026 from those commits, the test runs and `docs/development_log.md`.
 
 | Checkpoint | Deadline and full commit hash | Operational component and substantive change | Tests and verifiable results |
 |---|---|---|---|
 | 1 – Data collection MVP (LO1, LO2) | Week 7 target. `55e30b385917d1cabbbd89befaf5e4f2c180d9ca` (31 Oct 2026 22:40) | Collector `weather.py`: request → validate → save → retrieve, with raw responses, revisions, retrieval time, collection-window guard and GitHub Actions automation. Change from baseline `9eeda0b`: raw-response storage, revision status, guard, workflow. | 7 tests pass. First assessed batch saved on 1 Nov 2026 (source time 06:30Z) and read back from the `data` branch with `show-live`. |
 | 2 – Database, reliable collection and data quality (LO2) | Week 8 target. `415369fd8d715fd6c4c6916c0409cf5e20b50f30` (24 Nov 2026 22:16) | 21 days of collection (492 records); progress and gap checks (`check_progress.py`, `list_gaps.py`, commit `f1c48b9`); five stakeholder queries (`queries.py`). | 9 tests pass. 492 records, 21 days, 424 pairs; 186 retries and 56 errors logged; 17 missing slots listed. |
 | 3 – Statistical analysis and decision support (LO5) | Week 9 target. `65824bec246cf0e5c9fc7064869c2745863ddf32` (24 Nov 2026 22:51) | Analysis plan fixed first (`4572df7`, Amendment 1 `1f85264`); five charts; Question 2 paired test with checks and bootstrap; Question 3 baseline + ridge + random forest, settings committed (`ec378ad`) before one test. | 13 tests pass. Q2: +0.11 °C, 95% CI −0.50 to +0.72, p = 0.708. Q3 test MAE: persistence 1.59, ridge 0.59, forest 0.79 °C. |
-| 4 – Integrated data-producing system (LO1, LO2, LO5) | Week 10 target. `272dcada08f0117899b88781be7c200193553244` (25 Nov 2026 10:44) | Streamlit dashboard (`26269e3`) on the database, queries and model; offline snapshot with SHA-256; README. | 14 tests pass. Clean-clone test on 25 Nov 2026: snapshot hash matched, 14/14 tests, 492/21/424 reproduced, dashboard started. |
+| 4 – Integrated data-producing system (LO1, LO2, LO5) | Week 10 target. `152029a63795b449f8d4a492041f7ac12a2ec0ae` (5 Dec 2026 15:49), agreed with the Module Leader. Earlier state: tag `cp4`, `272dcada08f0117899b88781be7c200193553244` (25 Nov 2026 10:44) | Streamlit dashboard on the database, queries and model; new record in (`weather.py check` / "Collect, save and estimate": collect, validate, save, read back) → updated next-hour estimate; offline snapshot with SHA-256; README. | 16 tests pass, including end-to-end (`test_end_to_end.py`) and failure handling. Clean-clone test of the earlier state on 25 Nov 2026 (snapshot hash matched, 492/21/424 reproduced). |
 
 Final submission (after CP4): post-window collection check mode, dashboard "Collect, save and estimate",
 two end-to-end tests (16 tests), decision records and AI log. See GitHub issues and `docs/decisions.md` (DR-8).
@@ -83,9 +83,9 @@ Set-up for every checkpoint (Windows PowerShell, Python 3.13):
 ### CP4
 - **Purpose:** integrated, reproducible end-to-end system.
 - **Inputs:** `data/weather_snapshot.sqlite`.
-- **Commands:** `Copy-Item data\weather_snapshot.sqlite weather.sqlite`; `py -3.13 -m unittest -v`;
-  `py -3.13 -m streamlit run dashboard.py`.
-- **Expected output:** 14 tests OK; dashboard with five tabs showing 492 / 21 / 424.
+- **Commands (at `152029a`):** `Copy-Item data\weather_snapshot.sqlite weather.sqlite`; `py -3.13 -m unittest -v`;
+  `py -3.13 weather.py check`; `py -3.13 weather.py show-check`; `py -3.13 -m streamlit run dashboard.py`.
+- **Expected output:** 16 tests OK; `check` saves (or reports `duplicate`) three new readings and `show-check` lists them; dashboard with five tabs showing 492 / 21 / 424, and "Collect, save and estimate" shows a new reading with its estimate.
 - **Acceptance criteria:** runs from a clean clone without private access; snapshot SHA-256 matches
   `data/SNAPSHOT.md`.
 - **Actual result:** as expected in the clean-clone test (25 Nov 2026).
